@@ -9,13 +9,27 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
     <style>
-        /* Hide all blog posts by default */
-        .post {
+        /* 1. Hide all post containers and sub-articles by default */
+        .post, 
+        .sub-article {
             display: none;
         }
 
-        /* Show only the post matching the current URL hash (#id) */
+        /* 2. Show the main category when #tech-thoughts is targeted */
         .post:target {
+            display: block;
+        }
+
+        /* 3. Show a specific sub-article when its ID is targeted */
+        .sub-article:target {
+            display: block;
+        }
+
+        /* 4. Keep parent #tech-thoughts visible when viewing a sub-article inside it */
+        #tech-thoughts:has(.sub-article:target) {
+            display: block;
+        }
+        #book-reviews:has(.sub-article:target){
             display: block;
         }
     </style>
@@ -61,6 +75,11 @@
                         <td class="meta">12 Sep 2026</td>
                         <td class="name"><a href="#tech-thoughts">techThoughts.md</a></td>
                     </tr>
+                    <tr>
+                        <td class="perm">-rw-r--r--</td>
+                        <td class="meta">12 Sep 2026</td>
+                        <td class="name"><a href="#book-reviews">bookReviews.md</a></td>
+                    </tr>
                     </tbody>
                 </table>
             </div>
@@ -71,70 +90,205 @@
                 <h2 class="post__title">Hello, welcome to my blog!</h2>
                 <p class="post__meta">12 Sep 2026</p>
                 <div class="block">
-                    <p>I'm excited to share my thoughts and experiences with you. This is a space where I'll be writing about my journey as a test engineer, my experiences with AI, and my thoughts on the future of technology.</p>
+                    <p>I'm excited to jot my thoughts and dumped it here, also probably bits-bites of my experiences with you. It can be space for my journey, my experiences with AI or another, and my thoughts on technology and it's intersections.</p>
                 </div>
             </article>
 
             <!-- Blog Post 2 -->
             <article id="work-journey" class="post">
                 <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog$</span></span> <span class="cmd">cat posts/workJourney.md</span></p>
-                <h2 class="post__title">My Work Journey</h2>
+                <h2 class="post__title">Work Journey</h2>
                 <p class="post__meta">12 Sep 2026</p>
                 <div class="block">
-                    <p>I've been working as a test engineer for the past few years. I've worked on a variety of projects, including web applications, mobile applications, and APIs.</p>
+                    <p>
+                        <span class="highlight">So, this is a very specific tick-talk about career and how I ended up in this role.</span> I was an senior-year student back then in 2024. 
+                        Then, I tried to take a break from social media and smart-phone to adjust my career life after university, but ended-up, that night I open my twitter account or X, 
+                        and found an interesting program called Girls In Tech Indonesia Scholarship. I doubt that I can passed it tbh at that time, but still, in the end, I registered myself.
+                        Somehow, I passed the first-round, second-round to have an assessment, and the third-round an Interview. 
+                    </p>
+
                 </div>
             </article>
-
-            <!-- Blog Post 3 -->
+                        
+            <!---Blog Post 3-->
+            <!-- Parent Category: Tech Thoughts (Contains Multiple Articles) -->
             <article id="tech-thoughts" class="post">
-                <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog$</span></span> <span class="cmd">cat posts/techThoughts.md</span></p>
+                <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog$</span></span> <span class="cmd">ls -lt posts/techThoughts/</span></p>
                 <h2 class="post__title">Tech Thoughts</h2>
-                <p class="post__meta">12 Sep 2026</p>
-                <div class="block">
-                    <h2>We Keep Building Smarter Systems for a Government That Has Yet to Become Better at Serving It's People</h2>
-                    <h4>On technology, state capacity, and the uncomfortable gap between digital progress and public welfare.</h4>
-                    <br>by Nasmah Nur Amiroh
-                    <br>29 Aug 2026
-                    <br>
-                    <br>
-                    <p>There is something increasingly strange about the way we talk about the future of Indonesia. We are surrounded by conversations about artificial intelligence, emerging technology, digital transformation, big data, smart cities, digital public infrastructure, and the promise of a more connected and efficient government. 
-                        We are told that technology will change the way the state understands its citizens, distributes resources, and delivers public services. At the same time, however, we continue to see situations where ordinary citizens have to rely on one another when the state fails to respond adequately. 
-                        When disasters happen, communities organise donations, volunteers travel to affected areas, and people use social media to distribute information and coordinate assistance. There is something admirable about this solidarity, but there is also something deeply uncomfortable about it. 
-                        If citizens increasingly have to compensate for the gaps in public services themselves, we have to ask what exactly we expect the state to do.</p>
-                    <p>This question is particularly important because there are certain problems that individuals and communities simply cannot solve on their own. A person can donate money to a disaster victim, but they cannot build a national disaster-response system. 
-                        A community can organise food and medicine, but it cannot independently establish a national healthcare or social-protection system. These are the kinds of problems for which governments exist in the first place: to collect resources, coordinate institutions, manage information, and turn those resources into public goods. 
-                        In principle, technological development should make this process more effective. Better information should allow governments to understand their populations more accurately; better communication should allow them to respond more quickly; and better digital infrastructure should make public services easier to access. 
-                        This creates an important question for a country like Indonesia: if our technological capacity continues to grow, why does that progress not always appear to translate into better outcomes for ordinary citizens?</p>
-                    <p>I think part of the answer lies in a misconception about what Indonesia’s problem actually is. It is tempting to describe Indonesia as a country that is simply technologically behind, but that description is increasingly inadequate. 
-                        Indonesia has invested heavily in digital government, including the development of SPBE, integrated government databases, digital public services, and various initiatives involving artificial intelligence and digital public infrastructure. 
-                        The OECD’s recent assessment of Indonesia’s digital government development illustrates this contradiction quite well. Indonesia performs relatively strongly in its efforts to make government digital by design, while remaining weaker in areas such as data-driven government, government-as-a-platform, openness, and proactive public services. T
-                        he problem, therefore, is not necessarily that Indonesia lacks technology. A more difficult question is whether the country’s institutional capacity has developed at the same pace as its technological capacity.</p>
-                    <p>This distinction matters because technology and public value are not the same thing. A government can build a sophisticated database, integrate millions of records, launch a digital platform, or deploy an AI system and still fail to improve a citizen’s life. 
-                        The existence of a functioning system is not, by itself, evidence that the system has succeeded. The more meaningful question is what happens after the technology is deployed. Does a person who needs social assistance actually receive it? Does a disaster victim receive help faster? 
-                        Does a citizen spend less time navigating bureaucracy? Does the government make better decisions because it has better information? In other words, digital transformation should ultimately be evaluated not by how sophisticated the government’s technology looks, but by whether that technology creates measurable public value.</p>
-                    <p>The Data Tunggal Sosial dan Ekonomi Nasional, or DTSEN, provides an interesting example of this problem. The basic idea behind integrating social and economic data is difficult to reject. Indonesia has historically dealt with fragmented datasets across different institutions, which can lead to inconsistent information and poorly targeted social assistance. 
-                        Creating a more integrated national socioeconomic database could, in theory, allow the government to identify vulnerable populations more accurately and distribute resources more effectively. This is exactly the kind of problem for which technology and data infrastructure should be useful. Yet centralising information does not automatically make that information accurate. 
-                        People’s economic circumstances change, databases become outdated, individuals can be incorrectly classified, and some people may not be represented properly in the first place. The technical question of whether data can be integrated therefore becomes an institutional question: who verifies the information, how frequently is it updated, and what happens when the system gets someone’s situation wrong?</p>
-                    <p>This is where digital government becomes much more than a technical project. The moment a government begins using a database to determine who receives assistance, data becomes a source of power. If a person’s eligibility for a public programme depends on how they are represented within a government system, then the ability to create, update, correct, and challenge that representation becomes extremely important. 
-                        A centralised database can improve coordination and reduce duplication, but it can also centralise decision-making. The more government decisions depend on digital systems, the more important it becomes to have mechanisms through which citizens can understand and challenge those decisions. Otherwise, digitalisation may make government more efficient without necessarily making it more accountable.</p>
-                    <p>The same tension becomes visible when we look at disaster response. Indonesia already possesses technological capabilities that previous generations could hardly have imagined: satellite imagery, geographic information systems, mobile communication networks, digital mapping, weather forecasting, large-scale databases, and increasingly sophisticated analytical tools. 
-                        These technologies can improve the ability to predict risks, identify affected areas, coordinate resources, and communicate information. Yet technology can only address problems that are technological in nature. If information exists but agencies fail to coordinate, if resources are available but logistics fail, or if a community is identified as vulnerable but receives insufficient political attention, a more sophisticated technological system does not necessarily solve the underlying problem. 
-                        The bottleneck may not be a lack of information at all. It may be the institutions responsible for acting on that information.</p>
-                    <p>This leads to a broader point about the relationship between technology and institutions: technology is an amplifier. Strong institutions can use technology to become more capable, while weak institutions can use the same technology without addressing the reasons they are weak in the first place. 
-                        A government can use data to make better decisions, but only if its institutions are capable of interpreting and acting on that data. It can use AI to automate processes, but automation does not remove the need for accountability. It can build a centralised digital infrastructure that connects government agencies, but interoperability alone does not guarantee coordination. 
-                        Technology can therefore increase the capacity of the state, but it does not automatically determine what that capacity is used for or who ultimately benefits from it.</p>
-                    <p>This is also why digital transformation should be understood as a political-economy issue rather than simply a technological one. Every major government system changes how information, resources, and decision-making power are distributed. 
-                        A welfare database determines who is visible to the state and who may be excluded. An automated system determines which decisions can be delegated to a machine and which remain subject to human judgement. A digital public service determines who can access government efficiently and who may be left behind by digital inequality. 
-                        Even the decision about which problems deserve technological solutions is itself political. The important questions are therefore not only whether a system works, but who designed it, who controls it, who benefits from it, who bears the consequences when it fails, and whether ordinary citizens have any meaningful ability to challenge it.</p>
-                    <p>This is where I think the conversation about AI in Indonesia often becomes too narrow. We tend to ask whether Indonesia is ready for AI, whether AI will replace jobs, or whether Indonesian companies and workers can compete in an AI-driven economy. 
-                        Those are important questions, but there is another question that deserves just as much attention: what happens when AI and other advanced technologies are introduced into institutions that are still struggling with more fundamental problems of capacity, coordination, accountability, and inequality? The answer is not necessarily that AI will make things worse. 
-                        Technology could significantly improve public services if it is implemented within institutions that are capable of using it responsibly. But expecting technology to compensate for institutional weaknesses is fundamentally different from using technology to strengthen institutions that already have the right incentives and accountability mechanisms.</p>
-                    <p>Ultimately, this brings the discussion back to the citizen. Digital government should not be evaluated primarily through the number of platforms launched, databases integrated, or AI initiatives announced. Those are indicators of technological activity, not necessarily public value. The more important questions are much simpler: is life easier for the citizen?
-                         Can they access the services they need? Can they receive assistance when they are vulnerable? Can they correct inaccurate information about themselves? Can they understand why the government has made a decision that affects them? And when the system fails, is there a clear institution that can be held responsible?</p>
-                    <p>Indonesia does not necessarily suffer from a lack of technology. It suffers when technological capacity grows faster than institutional capacity. We are increasingly capable of building smarter systems, but building a smarter system is not the same thing as building a better state. 
-                        The challenge of Indonesia’s digital transformation, therefore, is not simply to make the government more digital. It is to build institutions capable of turning technology into something that ordinary citizens can actually experience as better public services, greater accountability, and a higher quality of life.</p>
-                    <p>Perhaps the question we should be asking is therefore not whether Indonesia will become a digital state. It already is becoming one. The more important question is what kind of state that digitalisation will create, and whether that state will ultimately become more capable of serving the people it exists to serve.</p>
+                
+                <!-- Sub-Directory Navigation -->
+                <div class="sub-nav">
+                    <p class="comment"># Select an article to read:</p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li><a href="#digital-state">→ smarter-systems-vs-government.md</a></li>
+                        <li><a href="#ai-testing">→ reality-of-ai-in-software-quality-assurance.md</a></li>
+                    </ul>
                 </div>
+
+                <!-- Article Option 1 -->
+                <section id="digital-state" class="sub-article">
+                    <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog/techThoughts$</span></span> <span class="cmd">cat We_Keep_Building_Smarter_Systems_for_a_Government_That_Has_Yet_to_Become_Better_at_Serving_Its_People.md</span></p>
+                    <h3 class="post__title">We Keep Building Smarter Systems for a Government That Has Yet to Become Better at Serving Its People</h3>
+                    <p class="post__meta">29 Aug 2026</p>
+                    <div class="block">
+                        <h4 class="post__subtitle">On technology, state capacity, and the uncomfortable gap between digital progress and public welfare.</h4>
+                        <p class="post__author">By Nasmah Nur Amiroh — 29 Aug 2026</p>
+                        <p>
+                            <span class="highlight"> There is something increasingly strange about the way we talk about the future of Indonesia. We are surrounded by conversations about artificial intelligence, emerging technology, digital transformation, big data, smart cities, digital public infrastructure, and the promise of a more connected and efficient government. 
+                                We are told that technology will change the way the state understands its citizens, distributes resources, and delivers public services. At the same time, however, we continue to see situations where ordinary citizens have to rely on one another when the state fails to respond adequately.
+                                When disasters happen, communities organise donations, volunteers travel to affected areas, and people use social media to distribute information and coordinate assistance. There is something admirable about this solidarity, but there is also something deeply uncomfortable about it. 
+                                If citizens increasingly have to compensate for the gaps in public services themselves, we have to ask what exactly we expect the state to do.</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">This question is particularly important because there are certain problems that individuals and communities simply cannot solve on their own. A person can donate money to a disaster victim, but they cannot build a national disaster-response system. 
+                                A community can organise food and medicine, but it cannot independently establish a national healthcare or social-protection system. These are the kinds of problems for which governments exist in the first place: to collect resources, coordinate institutions, manage information, and turn those resources into public goods. 
+                                In principle, technological development should make this process more effective. Better information should allow governments to understand their populations more accurately; better communication should allow them to respond more quickly; and better digital infrastructure should make public services easier to access. 
+                                This creates an important question for a country like Indonesia: if our technological capacity continues to grow, why does that progress not always appear to translate into better outcomes for ordinary citizens?</span>
+                        </p>
+                        <p>
+                            <span class="highlight">I think part of the answer lies in a misconception about what Indonesia’s problem actually is. It is tempting to describe Indonesia as a country that is simply technologically behind, but that description is increasingly inadequate. 
+                                Indonesia has invested heavily in digital government, including the development of SPBE, integrated government databases, digital public services, and various initiatives involving artificial intelligence and digital public infrastructure. 
+                                he OECD’s recent assessment of Indonesia’s digital government development illustrates this contradiction quite well. Indonesia performs relatively strongly in its efforts to make government digital by design, while remaining weaker in areas such as data-driven government, government-as-a-platform, openness, and proactive public services. 
+                                The problem, therefore, is not necessarily that Indonesia lacks technology. A more difficult question is whether the country’s institutional capacity has developed at the same pace as its technological capacity.</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">This distinction matters because technology and public value are not the same thing. A government can build a sophisticated database, integrate millions of records, launch a digital platform, or deploy an AI system and still fail to improve a citizen’s life. The existence of a functioning system is not, by itself, evidence that the system has succeeded. 
+                                The more meaningful question is what happens after the technology is deployed. Does a person who needs social assistance actually receive it? Does a disaster victim receive help faster? Does a citizen spend less time navigating bureaucracy? 
+                                Does the government make better decisions because it has better information? In other words, digital transformation should ultimately be evaluated not by how sophisticated the government’s technology looks, but by whether that technology creates measurable public value.</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">The Data Tunggal Sosial dan Ekonomi Nasional, or DTSEN, provides an interesting example of this problem. The basic idea behind integrating social and economic data is difficult to reject. Indonesia has historically dealt with fragmented datasets across different institutions, which can lead to inconsistent information and poorly targeted social assistance. 
+                                Creating a more integrated national socioeconomic database could, in theory, allow the government to identify vulnerable populations more accurately and distribute resources more effectively. This is exactly the kind of problem for which technology and data infrastructure should be useful. Yet centralising information does not automatically make that information accurate. 
+                                People’s economic circumstances change, databases become outdated, individuals can be incorrectly classified, and some people may not be represented properly in the first place. The technical question of whether data can be integrated therefore becomes an institutional question: who verifies the information, how frequently is it updated, and what happens when the system gets someone's situation wrong?</span>
+                        </p>
+                        <p>
+                            <span class="Terminal-style">This is where digital government becomes much more than a technical project. The moment a government begins using a database to determine who receives assistance, data becomes a source of power. If a person’s eligibility for a public programme depends on how they are represented within a government system, then the ability to create, update, correct, and challenge that representation becomes extremely important. 
+                                A centralised database can improve coordination and reduce duplication, but it can also centralise decision-making. The more government decisions depend on digital systems, the more important it becomes to have mechanisms through which citizens can understand and challenge those decisions. Otherwise, digitalisation may make government more efficient without necessarily making it more accountable.</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">The same tension becomes visible when we look at disaster response. Indonesia already possesses technological capabilities that previous generations could hardly have imagined: satellite imagery, geographic information systems, mobile communication networks, digital mapping, weather forecasting, large-scale databases, and increasingly sophisticated analytical tools. 
+                                These technologies can improve the ability to predict risks, identify affected areas, coordinate resources, and communicate information. 
+                                Yet technology can only address problems that are technological in nature. If information exists but agencies fail to coordinate, if resources are available but logistics fail, or if a community is identified as vulnerable but receives insufficient political attention, a more sophisticated technological system does not necessarily solve the underlying problem. 
+                                The bottleneck may not be a lack of information at all. It may be the institutions responsible for acting on that information.</span>
+                        </p>
+                        <p>
+                            <span class="Terminal-style">I think part of the answer lies in a misconception about what Indonesia’s problem actually is. It is tempting to describe Indonesia as a country that is simply technologically behind, but that description is increasingly inadequate. 
+                                Indonesia has invested heavily in digital government, including the development of SPBE, integrated government databases, digital public services, and various initiatives involving artificial intelligence and digital public infrastructure. 
+                                he OECD’s recent assessment of Indonesia’s digital government development illustrates this contradiction quite well. Indonesia performs relatively strongly in its efforts to make government digital by design, while remaining weaker in areas such as data-driven government, government-as-a-platform, openness, and proactive public services. 
+                                The problem, therefore, is not necessarily that Indonesia lacks technology. A more difficult question is whether the country’s institutional capacity has developed at the same pace as its technological capacity.</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">This leads to a broader point about the relationship between technology and institutions: technology is an amplifier. Strong institutions can use technology to become more capable, while weak institutions can use the same technology without addressing the reasons they are weak in the first place. 
+                                A government can use data to make better decisions, but only if its institutions are capable of interpreting and acting on that data. It can use AI to automate processes, but automation does not remove the need for accountability. It can build a centralised digital infrastructure that connects government agencies, but interoperability alone does not guarantee coordination. 
+                                Technology can therefore increase the capacity of the state, but it does not automatically determine what that capacity is used for or who ultimately benefits from it.</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">This is also why digital transformation should be understood as a political-economy issue rather than simply a technological one. Every major government system changes how information, resources, and decision-making power are distributed. A welfare database determines who is visible to the state and who may be excluded. 
+                                An automated system determines which decisions can be delegated to a machine and which remain subject to human judgement. A digital public service determines who can access government efficiently and who may be left behind by digital inequality. Even the decision about which problems deserve technological solutions is itself political. 
+                                The important questions are therefore not only whether a system works, but who designed it, who controls it, who benefits from it, who bears the consequences when it fails, and whether ordinary citizens have any meaningful ability to challenge it.</span>
+                        </p>
+                        <p>
+                            <span class="Terminal-style">This is where I think the conversation about AI in Indonesia often becomes too narrow. We tend to ask whether Indonesia is ready for AI, whether AI will replace jobs, or whether Indonesian companies and workers can compete in an AI-driven economy. 
+                                Those are important questions, but there is another question that deserves just as much attention: what happens when AI and other advanced technologies are introduced into institutions that are still struggling with more fundamental problems of capacity, coordination, accountability, and inequality? 
+                                The answer is not necessarily that AI will make things worse. Technology could significantly improve public services if it is implemented within institutions that are capable of using it responsibly. 
+                                But expecting technology to compensate for institutional weaknesses is fundamentally different from using technology to strengthen institutions that already have the right incentives and accountability mechanisms.</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">Ultimately, this brings the discussion back to the citizen. Digital government should not be evaluated primarily through the number of platforms launched, databases integrated, or AI initiatives announced. 
+                                Those are indicators of technological activity, not necessarily public value. The more important questions are much simpler: is life easier for the citizen? Can they access the services they need? 
+                                Can they receive assistance when they are vulnerable? Can they correct inaccurate information about themselves? Can they understand why the government has made a decision that affects them? And when the system fails, is there a clear institution that can be held responsible?</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">Indonesia does not necessarily suffer from a lack of technology. It suffers when technological capacity grows faster than institutional capacity. We are increasingly capable of building smarter systems, but building a smarter system is not the same thing as building a better state. 
+                                The challenge of Indonesia’s digital transformation, therefore, is not simply to make the government more digital. It is to build institutions capable of turning technology into something that ordinary citizens can actually experience as better public services, greater accountability, and a higher quality of life.</span>
+                        </p>
+                        <p>
+                            <span class="highlight">This is where I think the conversation about AI in Indonesia often becomes too narrow. We tend to ask whether Indonesia is ready for AI, whether AI will replace jobs, or whether Indonesian companies and workers can compete in an AI-driven economy. 
+                                Those are important questions, but there is another question that deserves just as much attention: what happens when AI and other advanced technologies are introduced into institutions that are still struggling with more fundamental problems of capacity, coordination, accountability, and inequality? 
+                                The answer is not necessarily that AI will make things worse. Technology could significantly improve public services if it is implemented within institutions that are capable of using it responsibly. 
+                                But expecting technology to compensate for institutional weaknesses is fundamentally different from using technology to strengthen institutions that already have the right incentives and accountability mechanisms.</span>
+                        </p>
+                        <p>    
+                            <span class="Terminal-style">Perhaps the question we should be asking is therefore not whether Indonesia will become a digital state. It already is becoming one. The more important question is what kind of state that digitalisation will create, and whether that state will ultimately become more capable of serving the people it exists to serve.</span>
+                        </p>
+                    </div>
+                </section>
+
+                <!--Article 2-->
+                <section id="ai-testing" class="sub-article">
+                    <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog/bookReviews$</span></span> <span class="cmd">cat reality-of-ai-in-software-quality-assurance.md</span></p>
+                    <h3 class="post__title">Reality of AI in Software Testing Quality Assurance</h3>
+                    <p class="post__meta">29 Aug 2026</p>
+                    <div class="block">
+                        <h4 class="post__subtitle">SLDC and SLTC</h4>
+                    </div>
+                </section>
+                
+            </article>
+
+            <!-- Blog Post 4: Book Reviews -->
+            <article id="book-reviews" class="post">
+                <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog$</span></span> <span class="cmd">ls -lt posts/bookReviews/</span></p>
+                <h2 class="post__title">Book Reviews</h2>
+
+                <!-- Sub-Directory Navigation -->
+                <div class="sub-nav">
+                    <p class="comment"># My Curated books:</p>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li><a href="#brother-karamazov">→ brother-karamazov.md</a></li>
+                        <li><a href="#master-and-margarita">→ master-and-margarita.md</a></li>
+                        <li><a href="#jane-eyre">→ jane-eyre.md</a></li>
+                        <li><a href="#moby-dick">→ moby-dick.md</a></li>
+                    </ul>
+                </div>
+
+                <!-- Book 1 -->
+                <section id="brother-karamazov" class="sub-article">
+                    <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog/bookReviews$</span></span> <span class="cmd">cat brother-karamazov.md</span></p>
+                    <h3 class="post__title">The Brothers Karamazov</h3>
+                    <p class="post__subtitle">by Fyodor Dosteyovsky</p>
+                    <p class="post__meta">29 Aug 2026</p>
+                    <div class="block">
+                        <p class="post__author">Reviewed by Nasmah N. Amiroh</p>
+                        <p>TBA</p>
+                    </div>
+                </section>
+
+                <!-- Book 2 -->
+                <section id="master-and-margarita" class="sub-article">
+                    <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog/bookReviews$</span></span> <span class="cmd">cat master-and-margarita.md</span></p>
+                    <h3 class="post__title">The Master and Margarita</h3>
+                    <p class="post__subtitle">by Mikhail Bulgakov</p>
+                    <p class="post__meta">29 Aug 2026</p>
+                    <div class="block">
+                        <p class="post__author">Reviewed by Nasmah N. Amiroh</p>
+                        <p>TBA</p>
+                    </div>
+                </section>
+
+                <!-- Book 3 -->
+                <section id="jane-eyre" class="sub-article">
+                    <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog/bookReviews$</span></span> <span class="cmd">cat jane-eyre.md</span></p>
+                    <h3 class="post__title">Jane Eyre</h3>
+                    <p class="post__subtitle">by Charlotte Brontë</p>
+                    <p class="post__meta">29 Aug 2026</p>
+                    <div class="block">
+                        <p class="post__author">Reviewed by Nasmah N. Amiroh</p>
+                        <p>TBA</p>
+                    </div>
+                </section>
+
+                <!-- Book 4 -->
+                <section id="moby-dick" class="sub-article">
+                    <p class="line"><span class="prompt">nasmahna@portfolio<span class="prompt__host">:~/blog/bookReviews$</span></span> <span class="cmd">cat moby-dick.md</span></p>
+                    <h3 class="post__title">Moby Dick</h3>
+                    <p class="post__subtitle">by Herman Melville</p>
+                    <p class="post__meta">29 Aug 2026</p>
+                    <div class="block">
+                        <p class="post__author">Reviewed by Nasmah N. Amiroh</p>
+                        <p>TBA</p>
+                    </div>
+                </section>
             </article>
 
             <p class="line footer-line">
